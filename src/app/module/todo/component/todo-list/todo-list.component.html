@@ -1,0 +1,25 @@
+<div class="card">
+    <div class="card-header" style="background-color: rgb(128, 39, 211);">
+    <h5 class="text-center" style="font-weight: 400; font-size: 30px;" >Todo List</h5>
+
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-content-center" 
+            *ngFor="let todo of todosArr"
+            >
+                <div>
+                    <input type="checkbox" class="" (change)="onCheckValue(todo)" [checked]="todo.isCompleted">
+                    <strong class="ml-2">{{todo.todoName}} <span class="badge p-1 text-dark" [ngClass]="{
+                        'badge-success' : todo.isCompleted,
+                        'badge-danger' : !todo.isCompleted
+                    }">{{todo.isCompleted ? 'Completed' : 'Incomplete'}}</span></strong>
+                </div>
+                <div>
+                    <button mat-mini-fab color="primary" class="mr-1" (click)="onEditTodo(todo)"><mat-icon>edit</mat-icon></button>
+                    <button mat-mini-fab color="warn" (click)="onRemove(todo.id)" class="ml-1"><mat-icon>delete</mat-icon></button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
